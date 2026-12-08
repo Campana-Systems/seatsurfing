@@ -1,3 +1,4 @@
+import CONSTANT from "@/util/Constant";
 import React from "react";
 import dynamic from "next/dynamic";
 import { Navbar, Nav, Container, NavLink } from "react-bootstrap";
@@ -253,7 +254,9 @@ class NavBar extends React.Component<Props, State> {
       );
     }
 
-    const logoUrl = RuntimeConfig.INFOS.customLogoUrl || "/ui/seatsurfing.svg";
+    const logoUrl =
+      RuntimeConfig.INFOS.customLogoUrl ||
+      CONSTANT.BASE_PATH + "/seatsurfing.svg";
     const isDefaultLogo = !RuntimeConfig.INFOS.customLogoUrl;
 
     return (

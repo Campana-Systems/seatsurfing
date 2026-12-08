@@ -1,3 +1,4 @@
+import CONSTANT from "@/util/Constant";
 import React from "react";
 import { Alert, Form } from "react-bootstrap";
 import { TranslationFunc, withTranslation } from "./withTranslation";
@@ -8,7 +9,10 @@ interface Props {
 
 class FrameBlocked extends React.Component<Props> {
   render() {
-    const href = typeof window !== "undefined" ? window.location.href : "/ui/";
+    const href =
+      typeof window !== "undefined"
+        ? window.location.href
+        : CONSTANT.BASE_PATH + "/";
     return (
       <div className="container-signin">
         <Form className="form-signin">

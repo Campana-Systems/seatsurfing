@@ -1,3 +1,4 @@
+import CONSTANT from "@/util/Constant";
 import React from "react";
 import { TranslationFunc, withTranslation } from "./withTranslation";
 import { Button, Modal } from "react-bootstrap";
@@ -12,7 +13,7 @@ interface Props {
 class SessionExpiredModal extends React.Component<Props> {
   toLogin(router: NextRouter) {
     const currentPath = router.asPath;
-    window.location.href = `/ui/login/?redir=${encodeURIComponent(currentPath)}`;
+    window.location.href = `${CONSTANT.BASE_PATH}/login/?redir=${encodeURIComponent(currentPath)}`;
   }
 
   render() {

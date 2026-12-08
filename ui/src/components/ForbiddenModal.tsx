@@ -1,3 +1,4 @@
+import CONSTANT from "@/util/Constant";
 import React from "react";
 import { TranslationFunc, withTranslation } from "./withTranslation";
 import { Button, Modal } from "react-bootstrap";
@@ -21,7 +22,7 @@ class ForbiddenModal extends React.Component<Props> {
           <Button
             variant="secondary"
             onClick={() => {
-              window.location.href = "/ui/";
+              window.location.href = CONSTANT.BASE_PATH + "/";
             }}
           >
             {this.props.t("home")}
