@@ -58,10 +58,14 @@ podman build --format docker \
 
 # Secrets are generated once and kept on re-runs: changing CRYPT_KEY makes stored
 # encrypted data unreadable, changing the JWT key logs everyone out.
-if [[ ! -f "$CONF_DIR/jwt-private.pem" ]]; then
+if [[ ! -s "$CONF_DIR/jwt-private.pem" || ! -s "$CONF_DIR/jwt-public.pem" ]]; then
   echo "==> Generating JWT key pair"
-  openssl genrsa -traditional -out "$CONF_DIR/jwt-private.pem" 4096 2>/dev/null
-  openssl rsa -in "$CONF_DIR/jwt-private.pem" -pubout -out "$CONF_DIR/jwt-public.pem" 2>/dev/null
+  # Server needs PKCS#1: OpenSSL 3 requires -traditional, OpenSSL 1.1 rejects it but emits PKCS#1 anyway.
+  openssl genrsa -traditional -out "$CONF_DIR/jwt-private.pem" 4096 2>/dev/null \
+    || openssl genrsa -out "$CONF_DIR/jwt-private.pem" 4096
+  openssl rsa -in "$CONF_DIR/jwt-private.pem" -pubout -out "$CONF_DIR/jwt-public.pem"
+  grep -q "BEGIN RSA PRIVATE KEY" "$CONF_DIR/jwt-private.pem" \
+    || { echo "JWT private key is not PKCS#1 (BEGIN RSA PRIVATE KEY)" >&2; exit 1; }
 fi
 if [[ ! -f "$CONF_DIR/crypt.key" ]]; then
   openssl rand -hex 16 > "$CONF_DIR/crypt.key" # 32 characters
