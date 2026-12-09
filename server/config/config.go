@@ -35,6 +35,7 @@ type Config struct {
 	JwtPrivateKey                       *rsa.PrivateKey
 	JwtPublicKey                        *rsa.PublicKey
 	StaticUiPath                        string
+	URLPrefix                           string
 	MailService                         string
 	MailSenderAddress                   string
 	SMTPHost                            string
@@ -109,6 +110,7 @@ func (c *Config) ReadConfig() {
 	c.DevUIProxyTarget = c.getEnv("DEV_UI_PROXY_TARGET", "localhost:3000")
 	c.PublicListenAddr = c.getEnv("PUBLIC_LISTEN_ADDR", "0.0.0.0:8080")
 	c.StaticUiPath = strings.TrimSuffix(c.getEnv("STATIC_UI_PATH", "/app/ui"), "/") + "/"
+	c.URLPrefix = normalizeURLPrefix(c.getEnv("URL_PREFIX", ""))
 	c.PostgresURL = c.getEnv("POSTGRES_URL", "postgres://postgres:root@localhost/seatsurfing?sslmode=disable")
 
 	privateKeyFile := c.getEnv("JWT_PRIVATE_KEY", "")
@@ -337,4 +339,13 @@ func (c *Config) getEnvInt(key string, defaultValue int) int {
 		log.Fatal("Could not parse " + key + " to int")
 	}
 	return val
+}
+
+// normalizeURLPrefix turns "seatsurfing/", "/seatsurfing/" etc. into "/seatsurfing"; "" and "/" mean no prefix.
+func normalizeURLPrefix(p string) string {
+	p = strings.Trim(strings.TrimSpace(p), "/")
+	if p == "" {
+		return ""
+	}
+	return "/" + p
 }

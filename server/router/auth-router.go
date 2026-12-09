@@ -1120,7 +1120,7 @@ func (router *AuthRouter) getRedirectFailedUrl(loginType string, provider *AuthP
 
 	if primaryDomain == nil {
 		log.Println("Error compiling redirect failed URL for auth provider " + provider.Name + ": No primary domain found for organization")
-		return "/ui/login/failed/" + queryString
+		return GetConfig().URLPrefix + "/ui/login/failed/" + queryString
 	}
 	return FormatURL(primaryDomain.DomainName) + "/ui/login/failed/" + queryString
 }

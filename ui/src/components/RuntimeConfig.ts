@@ -1,3 +1,4 @@
+import CONSTANT from "@/util/Constant";
 import User from "@/types/User";
 import OrgSettings from "@/types/Settings";
 import Ajax from "@/util/Ajax";
@@ -448,7 +449,7 @@ export default class RuntimeConfig {
         window.location.href = logoutUrl;
         return;
       }
-      window.location.href = "/ui/login?noredirect=1";
+      window.location.href = CONSTANT.BASE_PATH + "/login?noredirect=1";
     };
     try {
       await Ajax.get("/auth/logout/current");

@@ -1,3 +1,4 @@
+import CONSTANT from "@/util/Constant";
 import React from "react";
 import { Nav, Form } from "react-bootstrap";
 import { NextRouter } from "next/router";
@@ -60,12 +61,12 @@ class AdminNavBar extends React.Component<Props, State> {
           href="/admin/dashboard"
         >
           <img
-            src="/ui/seatsurfing_white.svg"
+            src={CONSTANT.BASE_PATH + "/seatsurfing_white.svg"}
             alt="Seatsurfing"
             className="d-none d-md-block"
           />
           <img
-            src="/ui/seatsurfing_white_logo.svg"
+            src={CONSTANT.BASE_PATH + "/seatsurfing_white_logo.svg"}
             alt="Seatsurfing"
             className="d-block d-md-none"
           />

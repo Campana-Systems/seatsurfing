@@ -1,3 +1,4 @@
+import CONSTANT from "@/util/Constant";
 import React from "react";
 import { Loader as IconLoad } from "react-feather";
 import { NextRouter } from "next/router";
@@ -77,7 +78,9 @@ class ConfirmSignup extends React.Component<Props, State> {
           <div>
             <p>{this.props.t("orgSignupSuccess")}</p>
             <Link
-              href={"https://" + this.state.domain + "/ui/login"}
+              href={
+                "https://" + this.state.domain + CONSTANT.BASE_PATH + "/login"
+              }
               className="btn btn-primary"
             >
               {this.props.t("orgSignupGoToLogin")}

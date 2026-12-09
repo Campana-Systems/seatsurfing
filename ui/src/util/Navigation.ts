@@ -54,11 +54,11 @@ export default class Navigation {
   // -------------
 
   static spaceAbsolute(locationId: string, spaceId: string): string {
-    return `${window.location.origin}/ui${this.PATH_PAGE_SEARCH}/?lid=${encodeURIComponent(locationId)}&sid=${encodeURIComponent(spaceId)}`;
+    return `${window.location.origin}${CONSTANT.BASE_PATH}${this.PATH_PAGE_SEARCH}/?lid=${encodeURIComponent(locationId)}&sid=${encodeURIComponent(spaceId)}`;
   }
 
   static locationAbsolute(locationId: string): string {
-    return `${window.location.origin}/ui${this.PATH_PAGE_SEARCH}/?lid=${encodeURIComponent(locationId)}`;
+    return `${window.location.origin}${CONSTANT.BASE_PATH}${this.PATH_PAGE_SEARCH}/?lid=${encodeURIComponent(locationId)}`;
   }
 
   static preferences(tab: PreferencesTab | null = null) {
@@ -70,7 +70,7 @@ export default class Navigation {
   // ----------
 
   static kioskUrl(spaceId: string, variant: "color" | "mono"): string {
-    return `${window.location.origin}/ui/kiosk/${encodeURIComponent(spaceId)}/?variant=${encodeURIComponent(variant)}&lang=en&secret=${encodeURIComponent(CONSTANT.KIOSK_MODE_SECRET_PLACEHOLDER)}`;
+    return `${window.location.origin}${CONSTANT.BASE_PATH}/kiosk/${encodeURIComponent(spaceId)}/?variant=${encodeURIComponent(variant)}&lang=en&secret=${encodeURIComponent(CONSTANT.KIOSK_MODE_SECRET_PLACEHOLDER)}`;
   }
 
   // --------------
@@ -82,6 +82,6 @@ export default class Navigation {
       ? `${window.location.protocol}//${RuntimeConfig.INFOS.orgPrimaryDomain}${window.location.port ? `:${window.location.port}` : ""}`
       : window.location.origin;
     const path = spaceId ? `${encodeURIComponent(spaceId)}/` : "";
-    return `${origin}/ui/book/${path}`;
+    return `${origin}${CONSTANT.BASE_PATH}/book/${path}`;
   }
 }

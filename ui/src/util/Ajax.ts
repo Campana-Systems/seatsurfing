@@ -1,3 +1,4 @@
+import CONSTANT from "./Constant";
 import { Entity } from "../types/Entity";
 import AjaxError from "./AjaxError";
 import { Mutex } from "async-mutex";
@@ -13,7 +14,7 @@ interface AjaxResult {
 }
 
 export default class Ajax {
-  static URL: string = "";
+  static URL: string = CONSTANT.URL_PREFIX;
   static PERSISTER: AjaxConfigPersister = new AjaxConfigBrowserPersister();
   static onUnauthorized: (() => void) | null = null;
   static onForbidden: (() => void) | null = null;

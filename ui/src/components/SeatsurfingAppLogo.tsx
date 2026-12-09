@@ -1,3 +1,4 @@
+import CONSTANT from "@/util/Constant";
 import React from "react";
 
 interface Props {
@@ -17,7 +18,7 @@ const SeatsurfingAppLogo: React.FC<Props> = ({ className, customLogoUrl }) => {
   }
   return (
     <img
-      src="/ui/seatsurfing.svg"
+      src={CONSTANT.BASE_PATH + "/seatsurfing.svg"}
       alt="Seatsurfing"
       className={["seatsurfing-logo", className].filter(Boolean).join(" ")}
     />

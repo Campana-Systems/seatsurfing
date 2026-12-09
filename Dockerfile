@@ -3,6 +3,8 @@ FROM --platform=$BUILDPLATFORM docker.io/tonistiigi/xx AS xx
 FROM --platform=$BUILDPLATFORM node:24-alpine AS ui-builder
 RUN apk add --no-cache jq bash
 ARG CI_VERSION
+ARG URL_PREFIX=""
+ENV URL_PREFIX=$URL_PREFIX
 ENV NEXT_PUBLIC_PRODUCT_VERSION=$CI_VERSION
 ENV NODE_ENV=production
 COPY ui/package.json ui/package-lock.json /app/
@@ -49,6 +51,9 @@ COPY --from=healthcheck-builder /go/src/healthcheck/healthcheck /app/
 COPY --from=ui-builder /app/build/ /app/ui
 COPY server/res/ /app/res
 COPY version.txt /app/
+# Must match the prefix the UI was built with; override at runtime only together with a rebuild.
+ARG URL_PREFIX=""
+ENV URL_PREFIX=$URL_PREFIX
 WORKDIR /app
 EXPOSE 8080
 USER 65532:65532
