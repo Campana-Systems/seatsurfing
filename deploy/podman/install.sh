@@ -9,7 +9,7 @@
 #   POSTGRES_URL   required, e.g. postgres://seatsurfing:pw@db.internal:5432/seatsurfing?sslmode=require
 #   PUBLIC_DOMAIN  required, host name users reach Seatsurfing on, e.g. apps.example.com
 #   URL_PREFIX     optional path prefix, e.g. /seatsurfing (baked into the image)
-#   PUBLISH        host bind for the HTTP port (default 127.0.0.1:8080, for HAProxy on the same host)
+#   PUBLISH        host bind for the HTTP port (default 0.0.0.0:8080; use 127.0.0.1:<port> if HAProxy is on the same host)
 #   PUBLIC_SCHEME  / PUBLIC_PORT  as seen by users (default https / 443)
 #   IMAGE          image name (default localhost/seatsurfing:latest)
 #
@@ -20,7 +20,7 @@ set -euo pipefail
 : "${POSTGRES_URL:?set POSTGRES_URL}"
 : "${PUBLIC_DOMAIN:?set PUBLIC_DOMAIN}"
 URL_PREFIX="${URL_PREFIX:-}"
-PUBLISH="${PUBLISH:-127.0.0.1:8080}"
+PUBLISH="${PUBLISH:-0.0.0.0:8080}"
 PUBLIC_SCHEME="${PUBLIC_SCHEME:-https}"
 PUBLIC_PORT="${PUBLIC_PORT:-443}"
 IMAGE="${IMAGE:-localhost/seatsurfing:latest}"
