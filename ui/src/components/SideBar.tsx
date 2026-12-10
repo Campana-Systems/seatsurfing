@@ -1,3 +1,4 @@
+import CONSTANT from "@/util/Constant";
 import React from "react";
 import {
   Home as IconHome,
@@ -105,7 +106,7 @@ class SideBar extends React.Component<Props, State> {
   getActiveKey = () => {
     let path = this.props.router.pathname;
     if (path.startsWith("/admin/plugin/")) {
-      path = window.location.pathname.replace("/ui", "");
+      path = window.location.pathname.replace(CONSTANT.BASE_PATH, "");
     }
     const startPaths = [
       "/admin/users",

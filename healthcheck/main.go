@@ -18,7 +18,11 @@ func main() {
 	}
 
 	// Make GET request to health check endpoint
-	url := fmt.Sprintf("http://localhost:%s/healthcheck", port)
+	prefix := strings.Trim(os.Getenv("URL_PREFIX"), "/")
+	if prefix != "" {
+		prefix = "/" + prefix
+	}
+	url := fmt.Sprintf("http://localhost:%s%s/healthcheck", port, prefix)
 	resp, err := client.Get(url)
 	if err != nil {
 		fmt.Printf("Health check failed: %v\n", err)

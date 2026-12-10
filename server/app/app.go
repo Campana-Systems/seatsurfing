@@ -90,6 +90,10 @@ func (a *App) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	a.routerMu.RLock()
 	router := a.Router
 	a.routerMu.RUnlock()
+	if prefix := GetConfig().URLPrefix; prefix != "" && !stripURLPrefix(r, prefix) {
+		http.NotFound(w, r)
+		return
+	}
 	router.ServeHTTP(w, r)
 }
 
@@ -662,7 +666,7 @@ func (a *App) RobotsTxtHandler(w http.ResponseWriter, r *http.Request) {
 }
 
 func (a *App) RedirectRootPath(w http.ResponseWriter, r *http.Request) {
-	w.Header().Set("Location", "/ui/")
+	w.Header().Set("Location", GetConfig().URLPrefix+"/ui/")
 	w.WriteHeader(http.StatusTemporaryRedirect)
 }
 
@@ -672,7 +676,7 @@ func (a *App) RedirectAdminPath(w http.ResponseWriter, r *http.Request) {
 	if adminPath == "" || adminPath == "/" {
 		adminPath = "/"
 	}
-	redirectURL := "/ui/admin" + adminPath
+	redirectURL := GetConfig().URLPrefix + "/ui/admin" + adminPath
 	if r.URL.RawQuery != "" {
 		redirectURL += "?" + r.URL.RawQuery
 	}
@@ -1061,4 +1065,25 @@ func (a *App) Run() {
 	defer cancel()
 	a.PublicHttpServer.Shutdown(ctx)
 	a.KillPlugins()
+}
+
+// stripURLPrefix removes the configured URL_PREFIX from the request path so all
+// routes, middleware and path checks keep working on unprefixed paths.
+// Returns false if the request is outside the prefix.
+func stripURLPrefix(r *http.Request, prefix string) bool {
+	p := r.URL.Path
+	if p != prefix && !strings.HasPrefix(p, prefix+"/") {
+		return false
+	}
+	r.URL.Path = strings.TrimPrefix(p, prefix)
+	if r.URL.Path == "" {
+		r.URL.Path = "/"
+	}
+	if r.URL.RawPath != "" {
+		r.URL.RawPath = strings.TrimPrefix(r.URL.RawPath, prefix)
+		if r.URL.RawPath == "" {
+			r.URL.RawPath = "/"
+		}
+	}
+	return true
 }

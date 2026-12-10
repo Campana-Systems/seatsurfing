@@ -117,7 +117,7 @@ func getWebAuthnInstance(org *Organization) (*webauthn.WebAuthn, error) {
 	return webauthn.New(&webauthn.Config{
 		RPID:          rpID,
 		RPDisplayName: rpDisplayName,
-		RPOrigins:     []string{FormatURL(domain.DomainName)},
+		RPOrigins:     []string{FormatOrigin(domain.DomainName)},
 	})
 }
 
